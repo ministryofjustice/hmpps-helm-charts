@@ -23,15 +23,10 @@ if [[ "$PSQL_PREPROD_VERSION" != "$PSQL_PROD_VERSION" ]]; then
 fi
 echo "Detected PostgreSQL server version: $PSQL_PROD_VERSION"
 
-# Set the path to the specific version of psql
-PSQL_PATH="/usr/lib/postgresql/$PSQL_PROD_VERSION/bin"
-if [[ -d "$PSQL_PATH" ]]; then
-  export PATH="$PSQL_PATH:$PATH"
-  echo "Set PATH to: $PATH"
-else
-  echo "Path $PSQL_PATH does not exist"
-  exit 1
-fi
+# postgres 17 is the only version on the base image
+PSQL_PATH="/usr/lib/postgresql/17/bin"
+export PATH="$PSQL_PATH:$PATH"
+echo "Set PATH to: $PATH"
 
 # Grab schema versions from preprod and prod.  If schema history different then backup and restore won't really work
 # Only solution is to release to production before then doing the restore.
