@@ -2,6 +2,14 @@ apiVersion: v1
 entries:
   clamav:
   - apiVersion: v1
+    created: "2026-12-08T12:58:43.761671239Z"
+    description: A Helm chart for deploying ClamAV
+    digest: 32253ca35a8d40752b3fbae0812ea484e2296cadb5b67857264382ceb8144455
+    name: clamav
+    urls:
+    - clamav-2.0.0.tgz
+    version: 2.0.0
+  - apiVersion: v1
     appVersion: "1.0"
     created: "2025-11-06T09:29:21.560793109Z"
     description: A Helm chart for Kubernetes
@@ -1961,4 +1969,4 @@ entries:
     urls:
     - https://github.com/ministryofjustice/hmpps-helm-charts/releases/download/generic-service-1.0.0/generic-service-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-11T09:53:23.791437857Z"
+generated: "2026-12-08T12:58:43.762364676Z"
