@@ -27,6 +27,7 @@ spec:
               seccompProfile:
                 type: RuntimeDefault
             image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+            imagePullPolicy: Always
             command: ["kubectl"]
             args: ["rollout", "restart", "deployment/{{ template "app.fullname" . }}"]
           restartPolicy: OnFailure

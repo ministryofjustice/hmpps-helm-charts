@@ -18,6 +18,8 @@ spec:
       {{- include "app.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      annotations:
+        checksum/clamd-config: {{ include (print $.Template.BasePath "/clamd-configmap.yaml") . | sha256sum }}
       labels:
         {{- include "app.selectorLabels" . | nindent 8 }}
     spec:
@@ -35,6 +37,10 @@ spec:
               topologyKey: kubernetes.io/hostname
       securityContext:
         fsGroup: {{ .Values.runasgroupid }}
+      volumes:
+        - name: clamd-config
+          configMap:
+            name: {{ template "app.fullname" . }}-clamd-config
       containers:
         - name: {{ template "app.fullname" . }}
           securityContext:
@@ -48,6 +54,11 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}" 
           imagePullPolicy: Always
           command: ['clamd']
+          volumeMounts:
+            - name: clamd-config
+              mountPath: /etc/clamav/clamd.conf
+              subPath: clamd.conf
+              readOnly: true
           ports:
             - containerPort: {{ .Values.image.port }}
               protocol: TCP

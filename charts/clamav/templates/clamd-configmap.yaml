@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ template "app.fullname" . }}-clamd-config
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+data:
+  clamd.conf: |
+    LogFile /dev/stdout
+    LogTime yes
+    LogClean yes
+    LogSyslog no
+    LogVerbose yes
+    DatabaseDirectory /var/lib/clamav
+    LocalSocket /var/run/clamav/clamd.socket
+    TCPSocket {{ .Values.image.port }}
+    Foreground yes
+    MaxScanSize {{ .Values.clamd.maxScanSize }}
+    MaxFileSize {{ .Values.clamd.maxFileSize }}
+    MaxFiles {{ .Values.clamd.maxFiles }}
+    StreamMaxLength {{ .Values.clamd.streamMaxLength }}
+    AlertExceedsMax yes
