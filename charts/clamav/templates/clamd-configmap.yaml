@@ -6,7 +6,7 @@ metadata:
     {{- include "app.labels" . | nindent 4 }}
 data:
   clamd.conf: |
-    LogFile /dev/stdout
+    #LogFile /dev/stdout
     LogTime yes
     LogClean yes
     LogSyslog no
