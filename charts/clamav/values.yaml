@@ -8,6 +8,12 @@ image:
   tag: latest
   port: 3310
 
+clamd:
+  maxScanSize: 400M
+  maxFileSize: 260M
+  maxFiles: 10000
+  streamMaxLength: 260M
+
 # Refreshed image with up-to-date clamav DB is built twice daily at 4am and 4pm daily, so pull at 6am and 6pm
 refresh_clamav_db_cron: "0 6/12 * * *"
 

@@ -2,15 +2,15 @@
 
 This helm chart installs the following kubernetes resources:
 
-***Service***: provides the main entry point for application to access the `clamd` deamon, e.g. _tcp://clamav:3310_
+***Service***: provides the main entry point for applications to access the `clamd` daemon, e.g. _tcp://clamav:3310_
 
-***Deployment***: includes an _initContainer_ which runs `freshclam` prior to starting the main _clamd_ container, this ensures antivirus database is up-to-date. The antivirus DB is saved to an emptyDir volume, which is mounted by all containers in the pod.
+***Deployment***: runs `clamd` using an image that includes an up-to-date antivirus database. ClamD configuration is mounted from a ConfigMap.
 
 ***CronJob***: The job re-deploys the above deployment on the schedule specified.  This pulls the latest image, which includes an up-to-date antivirus database. Note: requires service account with necessary permissions to restart. The ClamAV image repo is here: <https://github.com/ministryofjustice/hmpps-utility-container-images>
 
 ## Issues
 
-Freshclam has been removed from this chart - due to problems with rate limiting on the offical clamav database. This is due to the increased number of clamav instances inside the CP cluster, and that the official database.clamav.net runs very strict http rate limits. The new plan is to build a fresh up-to-date clamav image everyday - and have the deployment pull the latest image everyday via the cronjob.
+Freshclam has been removed from this chart due to problems with rate limiting on the official ClamAV database. The increased number of ClamAV instances in the CP cluster caused the official database.clamav.net service to enforce strict HTTP rate limits. The image is instead built with a fresh up-to-date ClamAV database and the deployment restarts daily so it pulls the latest image via the CronJob.
 
 ## Checking if the AV DB is up-to-date
 
@@ -23,7 +23,7 @@ current.cvd.clamav.net descriptive text "0.102.1:59:25680:1577795340:1:63:49191:
 
 ...from the output here we can see that `25680` is the latest version of the daily.cvd database that is available. 
 
-This should chacked against the running version which can be done like this:
+This should be checked against the running version, which can be done like this:
 
 ```bash
 kubectl -n [namespace] exec -it clamav-7b9b698c77-cd9xh -c clamd -- clamd --version
@@ -47,8 +47,22 @@ Upgrade:
 helm --namespace [namespace] upgrade clamav ./clamav --values=values.yaml
 ```
 
+### ClamD configuration
+
+The scan limits in `clamd.conf` can be overridden in the chart values:
+
+```yaml
+clamd:
+  maxScanSize: 400M
+  maxFileSize: 260M
+  maxFiles: 10000
+  streamMaxLength: 260M
+```
+
+These are the defaults. Size values accept ClamAV's size suffixes, such as `M` or `K`.
+
 Manually test cronjob refresh of data:
 
 ```bash
-kubectl -n [namespace] create job testingrefresh --from=cronjob/refresh-clamav-db
+kubectl -n [namespace] create job testingrefresh --from=cronjob/clamav
 ```
