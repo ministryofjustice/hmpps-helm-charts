@@ -21,7 +21,7 @@ fullnameOverride: ""
 # Product ID as specified in the service catalogue
 # productId: "ID"
 
-# Extra labels added to the metadata of eery resource created by this chart
+# Extra labels added to the metadata of every resource created by this chart
 labels: {}
 
 # override docker image CMD
