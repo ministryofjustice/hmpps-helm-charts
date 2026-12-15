@@ -50,7 +50,7 @@ spec:
           containers:
             - name: postgres-restore
               image: "{{ .Values.postgresDatabaseRestore.image }}:{{ .Values.postgresDatabaseRestore.tag }}"
-              imagePullPolicy: "{{ .Values.postgresDatabaseRestore.imagePullPolicy | default "IfNotPresent" }}"
+              imagePullPolicy: "{{ .Values.postgresDatabaseRestore.imagePullPolicy }}"
               command:
                 - /bin/entrypoint.sh
               volumeMounts:
