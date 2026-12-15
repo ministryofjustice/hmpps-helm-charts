@@ -55,6 +55,9 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- if .Values.productId }}
 hmpps.justice.gov.uk/product-id: {{ .Values.productId }}
 {{- end }}
+{{- with .Values.labels }}
+{{ toYaml . }}
+{{- end }}
 {{- end }}
 
 {{/*
