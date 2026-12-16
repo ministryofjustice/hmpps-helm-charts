@@ -221,6 +221,7 @@ devopsToolsTag: &devopsToolsTag main
 # using 'latest' tag causes warning messages, so using 'main' tag instead.
 postgresToolsImage: &postgresToolsImage ghcr.io/ministryofjustice/hmpps-postgres-tools
 postgresToolsTag: &postgresToolsTag main
+postgresToolsImagePullPolicy: &postgresToolsImagePullPolicy Always
 
 postgresDatabaseRestore:
   backupJobName:
@@ -254,6 +255,8 @@ postgresDatabaseRestore:
 
   image: *postgresToolsImage
   tag: *postgresToolsTag
+  imagePullPolicy: *postgresToolsImagePullPolicy
+
   securityContext: *securityContext
   # Default schedule is every 30 minutes from 6am through 9pm UTC Sunday to Friday
   # schedule: "0/30 6-21 * * 0-5"
